@@ -1,0 +1,766 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Concurso del Año 2.0</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+    * { box-sizing: border-box; }
+    :root {
+        --primary: #6366f1;
+        --primary-light: #818cf8;
+        --primary-hover: #4f46e5;
+        --bg: #0b0f19;
+        --card-bg: #111827;
+        --card-bg-2: #161b29;
+        --text: #f3f4f6;
+        --muted: #9ca3af;
+        --success: #10b981;
+        --error: #ef4444;
+        --warning: #f59e0b;
+        --gold: #fbbf24;
+        --silver: #9ca3af;
+        --bronze: #d97706;
+        --border: rgba(99, 102, 241, 0.35);
+    }
+    body {
+        font-family: 'Segoe UI', system-ui, sans-serif;
+        background:
+            radial-gradient(circle at 15% 10%, rgba(79,70,229,0.20), transparent 55%),
+            radial-gradient(circle at 85% 0%, rgba(129,140,248,0.15), transparent 55%),
+            var(--bg);
+        color: var(--text);
+        margin: 0;
+        padding: 24px 16px;
+        min-height: 100vh;
+        -webkit-font-smoothing: antialiased;
+    }
+    .hidden { display: none !important; }
+
+    /* ---------- ESTRUCTURA GENERAL ---------- */
+    .app-shell {
+        max-width: 1420px;
+        margin: 0 auto;
+    }
+    .app-header {
+        text-align: center;
+        margin-bottom: 26px;
+    }
+    .live-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 7px;
+        background: rgba(239, 68, 68, 0.12);
+        color: #fca5a5;
+        border: 1px solid rgba(239, 68, 68, 0.4);
+        padding: 5px 14px;
+        border-radius: 20px;
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: 1.5px;
+        text-transform: uppercase;
+        margin-bottom: 12px;
+    }
+    .live-badge .dot {
+        width: 8px; height: 8px; border-radius: 50%;
+        background: #ef4444;
+        animation: pulse 1.6s infinite;
+    }
+    @keyframes pulse {
+        0% { box-shadow: 0 0 0 0 rgba(239,68,68,0.6); }
+        70% { box-shadow: 0 0 0 8px rgba(239,68,68,0); }
+        100% { box-shadow: 0 0 0 0 rgba(239,68,68,0); }
+    }
+    .app-header h1 {
+        font-size: 34px;
+        margin: 0 0 8px;
+        font-weight: 800;
+        background: linear-gradient(90deg, #c7d2fe, #818cf8, #a5b4fc);
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+    }
+    .app-subtitle {
+        color: var(--muted);
+        margin: 0;
+        font-size: 15px;
+    }
+
+    .page-wrapper {
+        display: flex;
+        gap: 22px;
+        align-items: flex-start;
+    }
+    .stream-panel {
+        flex: 0 0 420px;
+        position: sticky;
+        top: 20px;
+    }
+    .main-panel { flex: 1 1 480px; min-width: 0; }
+    .sidebar {
+        flex: 0 0 260px;
+        display: flex;
+        flex-direction: column;
+        gap: 18px;
+        position: sticky;
+        top: 20px;
+    }
+
+    /* ---------- TARJETA PRINCIPAL ---------- */
+    .container {
+        background: var(--card-bg);
+        padding: 32px;
+        border-radius: 14px;
+        box-shadow: 0 10px 40px rgba(0,0,0,0.45), 0 0 0 1px rgba(99,102,241,0.15);
+        border: 1px solid var(--border);
+        width: 100%;
+        text-align: center;
+        position: relative;
+        overflow: hidden;
+    }
+    .container::before {
+        content: "";
+        position: absolute;
+        top: 0; left: 0; right: 0;
+        height: 4px;
+        background: linear-gradient(90deg, #6366f1, #a855f7, #6366f1);
+    }
+    .screen-title {
+        font-size: 22px;
+        font-weight: 700;
+        margin: 0 0 6px;
+        color: #e0e7ff;
+    }
+    .screen-desc {
+        color: var(--muted);
+        font-size: 14px;
+        margin: 0 0 20px;
+    }
+
+    button {
+        background: linear-gradient(135deg, var(--primary), var(--primary-hover));
+        color: white;
+        border: none;
+        padding: 13px 26px;
+        font-size: 16px;
+        border-radius: 8px;
+        cursor: pointer;
+        transition: all 0.2s;
+        margin-top: 15px;
+        font-weight: 700;
+        letter-spacing: 0.3px;
+        box-shadow: 0 4px 14px rgba(79, 70, 229, 0.45);
+    }
+    button:hover {
+        transform: translateY(-1px);
+        box-shadow: 0 6px 20px rgba(99, 102, 241, 0.65);
+    }
+    button:active { transform: translateY(0); }
+
+    input[type="text"], input[type="number"] {
+        background-color: #1a2030;
+        color: white;
+        padding: 11px 14px;
+        border: 1px solid #374151;
+        border-radius: 8px;
+        font-size: 15px;
+        margin: 5px;
+        width: 80%;
+        transition: border-color 0.2s, box-shadow 0.2s;
+    }
+    input[type="text"]:focus, input[type="number"]:focus {
+        outline: none;
+        border-color: var(--primary-light);
+        box-shadow: 0 0 0 3px rgba(99,102,241,0.25);
+    }
+
+    /* ---------- SETUP ---------- */
+    .num-players-row {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        margin: 10px 0;
+    }
+    .num-players-row input { width: 100px; margin: 0; text-align: center; }
+
+    .player-input-group {
+        margin: 10px 0;
+        text-align: left;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+    }
+    .player-badge {
+        width: 30px; height: 30px;
+        flex-shrink: 0;
+        border-radius: 50%;
+        background: #374151;
+        color: #e5e7eb;
+        display: flex; align-items: center; justify-content: center;
+        font-weight: 700;
+        font-size: 13px;
+    }
+    .player-input-group input { width: 100%; margin: 0; }
+
+    /* ---------- JUEGO ---------- */
+    .famoso-nombre-wrap { margin-bottom: 14px; }
+    #famoso-nombre {
+        margin: 0;
+        font-size: 24px;
+        font-weight: 800;
+        color: #eef2ff;
+    }
+    .famoso-img {
+		max-width: 100%;
+		height: 250px;
+		width: 100%;
+		object-fit: contain;
+		background-color: #05070d;
+		border-radius: 10px;
+		margin-bottom: 16px;
+		border: 2px solid var(--border);
+		box-shadow: 0 6px 18px rgba(0,0,0,0.4);
+	}
+    .progreso-wrapper {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        margin-bottom: 16px;
+    }
+    .progreso-info {
+        font-size: 12px;
+        font-weight: 700;
+        color: var(--muted);
+        white-space: nowrap;
+    }
+    .progreso-track {
+        flex: 1;
+        height: 6px;
+        border-radius: 4px;
+        background: #1f2937;
+        overflow: hidden;
+    }
+    .progreso-fill {
+        height: 100%;
+        background: linear-gradient(90deg, #6366f1, #a855f7);
+        border-radius: 4px;
+        transition: width 0.3s ease;
+        width: 0%;
+    }
+
+    .pista-box {
+        background: #1a1740;
+        border-left: 4px solid var(--warning);
+        padding: 16px;
+        margin: 15px 0;
+        text-align: left;
+        border-radius: 8px;
+    }
+    .pista-box-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 4px;
+    }
+    .puntos-alerta {
+        color: #fbbf24;
+        font-weight: 800;
+        font-size: 17px;
+    }
+    #pistas-lista p {
+        margin: 6px 0;
+        color: #d1d5db;
+        font-size: 14.5px;
+    }
+
+    .feedback-box {
+        margin: 18px 0;
+        padding: 15px;
+        border-radius: 8px;
+        font-size: 16px;
+        font-weight: 600;
+        line-height: 1.5;
+        display: none !important;
+        text-align: left;
+    }
+    .feedback-success {
+        background-color: #06341f;
+        color: #6ee7b7;
+        border: 1px solid var(--success);
+        display: block !important;
+    }
+    .feedback-error {
+        background-color: #3f1414;
+        color: #fca5a5;
+        border: 1px solid var(--error);
+        display: block !important;
+    }
+
+    h3.section-label {
+        font-size: 14px;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        color: var(--muted);
+        margin: 20px 0 10px;
+        text-align: left;
+    }
+    .respuesta-row {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        margin-bottom: 10px;
+    }
+    .respuesta-row .respuesta-nombre {
+        width: 130px;
+        flex-shrink: 0;
+        text-align: left;
+        font-weight: 600;
+        font-size: 14px;
+        color: #e5e7eb;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+    }
+    .respuesta-row input { margin: 0; width: 100%; }
+
+    /* ---------- FINAL ---------- */
+    .trophy-title { font-size: 26px; margin-bottom: 4px; }
+    .final-ranking-item {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding: 12px 14px;
+        margin-bottom: 8px;
+        border-radius: 10px;
+        background: var(--card-bg-2);
+        border: 1px solid #262f45;
+        text-align: left;
+    }
+    .final-ranking-item .pos {
+        width: 30px; height: 30px;
+        border-radius: 50%;
+        background: #374151;
+        color: #fff;
+        font-weight: 800;
+        font-size: 13px;
+        display: flex; align-items: center; justify-content: center;
+        flex-shrink: 0;
+    }
+    .final-ranking-item .name { flex: 1; font-weight: 700; font-size: 16px; }
+    .final-ranking-item .pts { font-weight: 800; color: var(--primary-light); font-size: 16px; }
+    .final-ranking-item.rank-1 { border-color: var(--gold); background: linear-gradient(90deg, rgba(251,191,36,0.12), transparent); }
+    .final-ranking-item.rank-1 .pos { background: var(--gold); color: #1f2937; }
+    .final-ranking-item.rank-2 { border-color: var(--silver); }
+    .final-ranking-item.rank-2 .pos { background: var(--silver); color: #1f2937; }
+    .final-ranking-item.rank-3 { border-color: var(--bronze); }
+    .final-ranking-item.rank-3 .pos { background: var(--bronze); color: #1f2937; }
+
+    /* ---------- PANEL IZQUIERDO: CÁMARAS DE PARTICIPANTES ---------- */
+    .stream-card {
+        background: var(--card-bg);
+        border: 1px solid var(--border);
+        border-radius: 14px;
+        padding: 16px;
+        box-shadow: 0 8px 26px rgba(0,0,0,0.4);
+    }
+
+    /* Lista de cámaras, una por jugador, apiladas verticalmente */
+    .stream-grid {
+        display: flex;
+        flex-direction: column;
+        gap: 18px;
+    }
+    .stream-participant {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+    }
+    /* Marco apaisado, ancho, limpio, sin iconos ni texto interno */
+    .stream-frame {
+        width: 100%;
+        aspect-ratio: 16 / 9;
+        border: 2px dashed rgba(129, 140, 248, 0.55);
+        border-radius: 10px;
+        background: linear-gradient(150deg, #1a2036, #10131f);
+        overflow: hidden;
+        position: relative;
+    }
+    /* Si se inserta imagen o vídeo externamente, se ajusta automáticamente */
+    .stream-frame img, .stream-frame video,
+	.frame-box img, .frame-box video {
+		width: 100% !important;
+		height: 100% !important;
+		max-width: 100% !important;
+		max-height: 100% !important;
+		object-fit: cover !important;
+		display: block !important;
+		border-radius: inherit;
+	}
+    .stream-name {
+        text-align: center;
+        font-family: 'Poppins', 'Segoe UI', system-ui, sans-serif;
+        font-size: 15px;
+        font-weight: 700;
+        letter-spacing: 0.6px;
+        text-transform: uppercase;
+        color: #e0e7ff;
+        word-break: break-word;
+        line-height: 1.3;
+    }
+    .stream-empty {
+        font-size: 13px;
+        color: var(--muted);
+        text-align: center;
+        padding: 18px 6px;
+    }
+
+    /* ---------- PANEL DERECHO: MARCADOR ---------- */
+    .sidebar-card {
+        background: var(--card-bg);
+        border: 1px solid var(--border);
+        border-radius: 14px;
+        padding: 18px;
+        box-shadow: 0 8px 26px rgba(0,0,0,0.4);
+    }
+    .sidebar-title {
+        font-size: 15px;
+        font-weight: 800;
+        margin: 0 0 14px;
+        color: #e0e7ff;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+    }
+    .sidebar-empty {
+        font-size: 13px;
+        color: var(--muted);
+        text-align: center;
+        padding: 18px 6px;
+    }
+    .scoreboard-list { display: flex; flex-direction: column; gap: 8px; }
+    .score-row {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        background: #1a2030;
+        border-radius: 8px;
+        padding: 8px 10px;
+        border: 1px solid rgba(255,255,255,0.06);
+        transition: background 0.2s;
+    }
+    .score-pos {
+        width: 22px; height: 22px;
+        border-radius: 50%;
+        background: #374151;
+        color: #fff;
+        font-size: 11px;
+        font-weight: 800;
+        display: flex; align-items: center; justify-content: center;
+        flex-shrink: 0;
+    }
+    .score-name {
+        flex: 1;
+        font-weight: 600;
+        font-size: 13.5px;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+    }
+    .score-points {
+        font-weight: 800;
+        color: var(--primary-light);
+        font-size: 13.5px;
+        flex-shrink: 0;
+    }
+    .score-row.top-1 { border-color: var(--gold); background: linear-gradient(90deg, rgba(251,191,36,0.14), transparent); }
+    .score-row.top-1 .score-pos { background: var(--gold); color: #1f2937; }
+    .score-row.top-2 { border-color: var(--silver); }
+    .score-row.top-2 .score-pos { background: var(--silver); color: #1f2937; }
+    .score-row.top-3 { border-color: var(--bronze); }
+    .score-row.top-3 .score-pos { background: var(--bronze); color: #1f2937; }
+
+    /* ---------- RESPONSIVE ---------- */
+    @media (max-width: 1180px) {
+        .page-wrapper { flex-direction: column; }
+        .stream-panel, .sidebar { position: static; width: 100%; }
+        .stream-grid { flex-direction: row; flex-wrap: wrap; }
+        .stream-participant { flex: 1 1 300px; }
+    }
+    @media (max-width: 520px) {
+        .container { padding: 22px 18px; }
+        .app-header h1 { font-size: 26px; }
+        .stream-grid { flex-direction: column; }
+    }
+</style>
+</head>
+<body>
+<div class="app-shell">
+
+    <header class="app-header">
+        <h1>Concurso del Año 2.0</h1>
+        <p class="app-subtitle">Adivina la edad del famoso</p>
+    </header>
+
+    <div class="page-wrapper">
+
+        <!-- ============ PANEL IZQUIERDO: CÁMARAS DE PARTICIPANTES ============ -->
+        <aside class="stream-panel">
+            <div class="stream-card">
+                <div id="stream-grid" class="stream-grid">
+                    <p class="stream-empty">El hueco de camara aparecerá al iniciar la partida</p>
+                </div>
+            </div>
+        </aside>
+
+        <!-- ============ PANEL CENTRAL: JUEGO ============ -->
+        <main class="main-panel">
+            <div class="container">
+
+                <!-- ============ PANTALLA DE CONFIGURACIÓN ============ -->
+                <div id="screen-setup">
+                    <h2 class="screen-title">Configuración de la partida</h2>
+                    <p class="screen-desc">Indica cuántos concursantes van a jugar</p>
+
+                    <div class="num-players-row">
+                        <input type="number" id="num-players" min="1" max="10" value="2">
+                    </div>
+                    <button onclick="generarInputsNombres()">Siguiente</button>
+
+                    <div id="names-container" class="hidden">
+                        <h3 class="section-label">Nombres de los jugadores</h3>
+                        <div id="dynamic-inputs"></div>
+                        <button onclick="empezarJuego()">¡Empezar a jugar!</button>
+                    </div>
+                </div>
+
+                <!-- ============ PANTALLA DE JUEGO ============ -->
+                <div id="screen-game" class="hidden">
+
+                    <div class="progreso-wrapper">
+                        <div class="progreso-info">Personaje <span id="ronda-actual">1</span>/<span id="ronda-total">1</span></div>
+                        <div class="progreso-track"><div class="progreso-fill" id="progreso-fill"></div></div>
+                    </div>
+
+                    <div class="famoso-nombre-wrap">
+                        <h2 id="famoso-nombre">Nombre</h2>
+                    </div>
+                    <img id="famoso-imagen" class="famoso-img" src="" alt="Famoso">
+
+                    <div class="pista-box">
+                        <div class="pista-box-header">
+                            <span class="puntos-alerta">Puntos en juego: <span id="puntos-actuales">10</span></span>
+                        </div>
+                        <div id="pistas-lista" style="margin-top: 8px;"></div>
+                    </div>
+
+                    <div id="game-feedback" class="feedback-box"></div>
+
+                    <div id="seccion-respuestas">
+                        <h3 class="section-label">Introduce las respuestas</h3>
+                        <div id="respuestas-jugadores"></div>
+                        <button id="btn-confirmar" onclick="validarRespuestas()">Confirmar</button>
+                    </div>
+                    <button id="btn-siguiente" class="hidden" onclick="siguientePersonaje()">Siguiente ▶</button>
+                </div>
+
+                <!-- ============ PANTALLA FINAL ============ -->
+                <div id="screen-final" class="hidden">
+                    <h2 class="trophy-title">🏆 Clasificación Final</h2>
+                    <p class="screen-desc">¡Gracias por jugar! Este es el resultado definitivo</p>
+                    <div id="lista-ranking"></div>
+                    <button onclick="location.reload()">Volver a jugar</button>
+                </div>
+
+            </div>
+        </main>
+
+        <!-- ============ PANEL DERECHO: PUNTUACIONES ============ -->
+        <aside class="sidebar">
+            <div class="sidebar-card">
+                <h3 class="sidebar-title">🏆 Puntuaciones</h3>
+                <div id="scoreboard-list" class="scoreboard-list">
+                    <p class="sidebar-empty">Aún no hay jugadores</p>
+                </div>
+            </div>
+        </aside>
+    </div>
+</div>
+
+<script>
+    const personajes = [
+        {
+            nombre: "Kiwi Lu",
+            edadCorrecta: 65,
+            imagen: "kiwilu.jpg",
+            pistas: [
+                "Inicial: Tiene un canal de stream rosa con medusas.",
+                "Pista 2: Tiene un club de lectura de libros con cantos bonitos.",
+                "Pista 3: Pon 65 que es la edad que parece que tiene cuando se queja de la vida."
+            ]
+        }
+    ];
+
+    let jugadores = [];
+    let personajeActualIndex = 0;
+    let pistaActualIndex = 0;
+    let puntosRondaActual = 10;
+    const penalizacionPista = 3;
+
+    function generarInputsNombres() {
+        const num = document.getElementById("num-players").value;
+        const container = document.getElementById("dynamic-inputs");
+        container.innerHTML = "";
+        for (let i = 1; i <= num; i++) {
+            container.innerHTML += '<div class="player-input-group"><span class="player-badge">' + i + '</span><input type="text" class="player-name" placeholder="Nombre del jugador ' + i + '"></div>';
+        }
+        document.getElementById("names-container").classList.remove("hidden");
+    }
+
+    function empezarJuego() {
+        const inputs = document.querySelectorAll(".player-name");
+        jugadores = Array.from(inputs).map((input, index) => ({
+            id: index,
+            nombre: input.value.trim() || ("Jugador " + (index + 1)),
+            puntos: 0
+        }));
+        document.getElementById("screen-setup").classList.add("hidden");
+        document.getElementById("screen-game").classList.remove("hidden");
+        document.getElementById("ronda-total").innerText = personajes.length;
+        renderScoreboard();
+        renderStreams();
+        cargarPersonaje();
+    }
+
+    function cargarPersonaje() {
+        const p = personajes[personajeActualIndex];
+        pistaActualIndex = 0;
+        puntosRondaActual = 10;
+        document.getElementById("famoso-nombre").innerText = p.nombre;
+        document.getElementById("famoso-imagen").src = p.imagen;
+        document.getElementById("puntos-actuales").innerText = puntosRondaActual;
+        document.getElementById("pistas-lista").innerHTML = "<p>• Adivina solo con la fotografía.</p>";
+
+        document.getElementById("ronda-actual").innerText = personajeActualIndex + 1;
+        document.getElementById("progreso-fill").style.width = (((personajeActualIndex) / personajes.length) * 100) + "%";
+
+        const feedback = document.getElementById("game-feedback");
+        feedback.className = "feedback-box";
+
+        document.getElementById("seccion-respuestas").classList.remove("hidden");
+        const containerRespuestas = document.getElementById("respuestas-jugadores");
+        containerRespuestas.innerHTML = "";
+        jugadores.forEach(j => {
+            containerRespuestas.innerHTML += '<div class="respuesta-row"><span class="respuesta-nombre">' + j.nombre + '</span><input type="number" class="respuesta-edad" data-id="' + j.id + '" placeholder="Edad"></div>';
+        });
+        document.getElementById("btn-confirmar").classList.remove("hidden");
+        document.getElementById("btn-siguiente").classList.add("hidden");
+    }
+
+    function validarRespuestas() {
+        const p = personajes[personajeActualIndex];
+        const inputs = document.querySelectorAll(".respuesta-edad");
+        const feedback = document.getElementById("game-feedback");
+        let acertantes = [];
+        inputs.forEach(input => {
+            const idJugador = parseInt(input.dataset.id);
+            const edadIntroducida = parseInt(input.value);
+            if (edadIntroducida === p.edadCorrecta) { acertantes.push(idJugador); }
+        });
+        if (acertantes.length > 0) {
+            let nombresAcertantes = acertantes.map(id => {
+                jugadores[id].puntos += puntosRondaActual;
+                return jugadores[id].nombre;
+            }).join(", ");
+            feedback.className = "feedback-box feedback-success";
+            feedback.innerHTML = "🎉 ¡CORRECTO! La edad de " + p.nombre + " es " + p.edadCorrecta + " años.<br>Acertó: " + nombresAcertantes + ". Sumaron " + puntosRondaActual + " pts.";
+            document.getElementById("seccion-respuestas").classList.add("hidden");
+            document.getElementById("btn-siguiente").classList.remove("hidden");
+            document.getElementById("btn-confirmar").classList.add("hidden");
+            renderScoreboard();
+        } else {
+            if (pistaActualIndex < p.pistas.length) {
+                puntosRondaActual = Math.max(1, puntosRondaActual - penalizacionPista);
+                document.getElementById("puntos-actuales").innerText = puntosRondaActual;
+                if(pistaActualIndex === 0) { document.getElementById("pistas-lista").innerHTML = ""; }
+                document.getElementById("pistas-lista").innerHTML += "<p>• " + p.pistas[pistaActualIndex] + "</p>";
+                pistaActualIndex++;
+                feedback.className = "feedback-box feedback-error";
+                feedback.innerHTML = "❌ ¡Nadie acertó! Se añade una pista y la ronda baja a " + puntosRondaActual + " pts.";
+                inputs.forEach(input => input.value = "");
+            } else {
+                feedback.className = "feedback-box feedback-error";
+                feedback.innerHTML = "❌ Nadie acertó y se terminaron las pistas. La edad correcta era " + p.edadCorrecta + " años. Se obtienen 0 pts.";
+                document.getElementById("seccion-respuestas").classList.add("hidden");
+                document.getElementById("btn-siguiente").classList.remove("hidden");
+                document.getElementById("btn-confirmar").classList.add("hidden");
+            }
+        }
+    }
+
+    function siguientePersonaje() {
+        personajeActualIndex++;
+        if (personajeActualIndex < personajes.length) { cargarPersonaje(); }
+        else { mostrarRankingFinal(); }
+    }
+
+    function mostrarRankingFinal() {
+        document.getElementById("screen-game").classList.add("hidden");
+        document.getElementById("screen-final").classList.remove("hidden");
+        jugadores.sort((a, b) => b.puntos - a.puntos);
+        const container = document.getElementById("lista-ranking");
+        container.innerHTML = "";
+        jugadores.forEach((j, index) => {
+            let medalla = "";
+            let rankClass = "";
+            if (index === 0) { medalla = "🥇 "; rankClass = "rank-1"; }
+            else if (index === 1) { medalla = "🥈 "; rankClass = "rank-2"; }
+            else if (index === 2) { medalla = "🥉 "; rankClass = "rank-3"; }
+            container.innerHTML += '<div class="final-ranking-item ' + rankClass + '"><span class="pos">' + (index + 1) + '</span><span class="name">' + medalla + j.nombre + '</span><span class="pts">' + j.puntos + ' pts</span></div>';
+        });
+        renderScoreboard();
+    }
+
+    /* ================= MARCADOR (derecha) ================= */
+
+    function renderScoreboard() {
+        const list = document.getElementById('scoreboard-list');
+        if (!jugadores.length) {
+            list.innerHTML = '<p class="sidebar-empty">Aún no hay jugadores</p>';
+            return;
+        }
+        const ordenados = [...jugadores].sort((a, b) => b.puntos - a.puntos);
+        list.innerHTML = ordenados.map((j, i) => {
+            let posClass = i === 0 ? 'top-1' : i === 1 ? 'top-2' : i === 2 ? 'top-3' : '';
+            return '<div class="score-row ' + posClass + '">' +
+                     '<span class="score-pos">' + (i + 1) + '</span>' +
+                     '<span class="score-name">' + j.nombre + '</span>' +
+                     '<span class="score-points">' + j.puntos + ' pts</span>' +
+                   '</div>';
+        }).join('');
+    }
+
+    /* ================= CÁMARAS (izquierda) ================= */
+    // Dibuja como máximo 3 marcos apaisados (y menos si hay menos de 3 jugadores).
+    // Cada marco queda vacío y limpio: se rellena externamente insertando una
+    // <img> o <video> dentro del div con id "frame-1", "frame-2" o "frame-3".
+    function renderStreams() {
+        const container = document.getElementById('stream-grid');
+        if (!jugadores.length) {
+            container.innerHTML = '<p class="stream-empty">Las cámaras aparecerán al iniciar la partida</p>';
+            return;
+        }
+        const visibles = jugadores.slice(0, 3);
+        container.innerHTML = visibles.map((j, i) => (
+            '<div class="stream-participant">' +
+                '<div class="stream-frame" id="frame-' + (i + 1) + '" data-player-id="' + j.id + '"></div>' +
+                '<div class="stream-name">' + j.nombre + '</div>' +
+            '</div>'
+        )).join('');
+    }
+</script>
+</body>
+</html>
